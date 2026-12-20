@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075cf0">
+  <title>Student & Member Admin Registration</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body class="admin-page">
+  <main class="admin-shell">
+    <header class="admin-header">
+      <div class="brand">
+        <img src="logo.jpg" alt="School logo" onerror="this.style.display='none'">
+        <div><strong>Registration Portal</strong><small>Student & Member Records</small></div>
+      </div>
+      <span class="admin-tag"><i class="fa-solid fa-shield-halved"></i> Admin</span>
+    </header>
+
+    <section class="welcome-banner">
+      <div>
+        <p class="eyebrow">ADMINISTRATION</p>
+        <h1>Register a student or member</h1>
+        <p>Register students and members, add a photo from the camera or gallery, and open each saved record to download its PDF.</p><p class="privacy-note"><i class="fa-solid fa-lock"></i> Records are stored in this browser on this device. Upload student photos only with appropriate permission.</p>
+      </div>
+      <div class="banner-icon"><i class="fa-solid fa-users"></i></div>
+    </section>
+
+    <section class="registration-card">
+      <div class="section-heading">
+        <div><span class="step-label">NEW RECORD</span><h2>Personal information</h2></div>
+        <span class="required-note">* Required fields</span>
+      </div>
+
+      <form id="memberForm">
+        <div class="photo-row">
+          <div class="photo-preview" id="photoPreview"><i class="fa-solid fa-user"></i></div>
+          <div class="photo-actions">
+            <strong>Profile photograph</strong>
+            <p>Choose a clear photo of the student or member.</p>
+            <div class="photo-choice">
+              <button class="upload-button camera-open-button" id="openCameraBtn" type="button"><i class="fa-solid fa-camera"></i> Take photo</button>
+              <label class="upload-button" for="galleryPhoto"><i class="fa-regular fa-images"></i> Choose from gallery</label>
+            </div>
+            <input id="cameraPhoto" type="file" accept="image/*" capture="environment" hidden>
+            <input id="galleryPhoto" type="file" accept="image/*" hidden>
+            <small id="photoName">Use your camera or choose an image · JPG, PNG, WEBP</small>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label class="field"><span>Record type *</span>
+            <select id="recordType" required>
+              <option value="Student">Student</option>
+              <option value="Member">Member</option>
+            </select>
+          </label>
+          <label class="field"><span>Full name *</span><input id="fullName" type="text" placeholder="Enter full name" required></label>
+          <label class="field"><span>Age *</span><input id="age" type="number" min="1" max="120" placeholder="Enter age" required></label>
+          <label class="field"><span>Gender</span>
+            <select id="gender"><option value="">Select gender</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select>
+          </label>
+          <label class="field"><span>Phone number</span><input id="phone" type="tel" placeholder="e.g. 024 000 0000"></label>
+          <label class="field"><span>Email address</span><input id="email" type="email" placeholder="name@example.com"></label>
+          <label class="field student-field"><span>School / Institution</span><input id="institution" type="text" placeholder="Enter school or institution"></label>
+          <label class="field student-field"><span>Class / Level</span><input id="classLevel" type="text" placeholder="e.g. JHS 2, SHS 1"></label>
+          <label class="field member-field"><span>Membership category</span><input id="membership" type="text" placeholder="e.g. Regular member"></label>
+          <label class="field"><span>ID / Registration number</span><input id="recordId" type="text" placeholder="Optional ID number"></label>
+          <label class="field full-width"><span>Address / Notes</span><textarea id="notes" rows="3" placeholder="Enter address or additional notes"></textarea></label>
+        </div>
+
+        <div class="form-actions">
+          <button class="primary-button" type="submit"><i class="fa-solid fa-user-plus"></i> Save registration</button>
+          <button class="secondary-button" type="reset" id="resetForm">Clear form</button>
+        </div>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+    </section>
+
+    <section class="directory-card">
+      <div class="directory-heading">
+        <div><span class="step-label">RECORD DIRECTORY</span><h2>Registered people</h2></div>
+        <div class="record-count" id="recordCount">0 records</div>
+      </div>
+      <div class="directory-tools">
+        <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="searchRecords" type="search" placeholder="Search name, ID or school"></label>
+        <select id="filterType" aria-label="Filter records"><option value="All">All records</option><option>Student</option><option>Member</option></select>
+      </div>
+      <div id="recordsList" class="records-list">
+        <div class="empty-state"><i class="fa-solid fa-address-card"></i><strong>No registrations yet</strong><span>New student and member records will appear here.</span></div>
+      </div>
+    </section>
+    <footer>Registration Portal <span>•</span> Admin workspace <span>•</span> Keep a secure backup of your records</footer>
+  </main>
+  <div class="camera-modal" id="cameraModal" hidden>
+    <div class="camera-backdrop" data-camera-close></div>
+    <section class="camera-panel" role="dialog" aria-modal="true" aria-labelledby="cameraTitle">
+      <div class="camera-panel-head">
+        <div><span class="step-label">PROFILE PHOTO</span><h2 id="cameraTitle">Take a photo</h2></div>
+        <button type="button" class="modal-close" data-camera-close aria-label="Close camera"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <video id="cameraVideo" autoplay playsinline muted></video>
+      <canvas id="cameraCanvas" hidden></canvas>
+      <p id="cameraStatus" class="camera-status">Allow camera access when your browser asks.</p>
+      <div class="camera-actions">
+        <button type="button" class="primary-button" id="capturePhotoBtn"><i class="fa-solid fa-camera"></i> Capture photo</button>
+        <button type="button" class="secondary-button" id="fallbackCameraBtn"><i class="fa-regular fa-images"></i> Use device camera picker</button>
+      </div>
+    </section>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
